@@ -1,0 +1,11 @@
+-- +goose Up
+ALTER TABLE products
+ADD COLUMN category VARCHAR(100),
+ADD COLUMN size VARCHAR(20),
+ADD COLUMN color VARCHAR(50);
+
+-- +goose Down
+ALTER TABLE products
+DROP COLUMN IF EXISTS category,
+DROP COLUMN IF EXISTS size,
+DROP COLUMN IF EXISTS color;
